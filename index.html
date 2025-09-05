@@ -1,0 +1,400 @@
+import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, FileDown, Github, Linkedin, MapPin, ExternalLink } from "lucide-react";
+
+// ----------
+// DevOps Portfolio – Single-file React component
+// Styling: Tailwind CSS (no extra setup needed in this canvas)
+// Animations: framer-motion
+// Icons: lucide-react
+// ----------
+
+const DATA = {
+  name: "Swachitha Amrutham",
+  title: "DevOps Engineer | AWS & Azure | Kubernetes | Terraform | CI/CD",
+  summary:
+    "DevOps Engineer with 5+ years of experience in AWS and Azure cloud infrastructure. Specializes in CI/CD automation, Infrastructure as Code, and container orchestration using Kubernetes and Docker. Skilled in optimizing performance, security, and compliance while deploying AI/ML pipelines across healthcare and financial domains.",
+  contact: {
+    email: "amruthamswachitha@gmail.com",
+    phone: "+1 (817) 217-7235",
+    location: "United States",
+    linkedin: "#", // TODO: add your LinkedIn URL
+    github: "#", // TODO: add your GitHub URL
+    resumeUrl: "#", // TODO: if you host your resume, paste the link here
+  },
+  experience: [
+    {
+      company: "Molina HealthCare",
+      role: "Software Engineer — DevOps",
+      period: "Feb 2024 – Present",
+      location: "Long Beach, CA, USA",
+      bullets: [
+        "Architected end-to-end CI/CD with AWS CodePipeline/CodeBuild/Jenkins to automate builds, tests, and deployments for healthcare apps.",
+        "Improved reliability and security with Direct Connect, Route 53 failover, VPC Security Groups/NACLs; reduced network latency by ~25%.",
+        "Deployed predictive models on SageMaker (patient no-show forecasting) to improve clinical resource utilization by ~18%.",
+        "Built Spring Boot microservices with RabbitMQ for real-time, asynchronous healthcare data streams; secured APIs via API Gateway + OAuth2.",
+        "Implemented NLP pipelines with Comprehend Medical to extract entities from clinical notes, cutting manual review effort by ~35%.",
+      ],
+      stack: [
+        "AWS CodePipeline",
+        "Jenkins",
+        "SageMaker",
+        "Spring Boot",
+        "RabbitMQ",
+        "API Gateway",
+        "OAuth2",
+        "Comprehend Medical",
+      ],
+    },
+    {
+      company: "Total Bank Solutions",
+      role: "DevOps Engineer",
+      period: "Jan 2024 – Dec 2024",
+      location: "New Jersey, USA",
+      bullets: [
+        "Implemented Azure DevOps multi-stage YAML pipelines, reducing deployment lead time ~35% for banking APIs.",
+        "Orchestrated AKS with HPA + Azure Monitor; improved resiliency and reduced latency under peak transactions by ~40%.",
+        "Built IaC with Azure Bicep/Terraform for VNet, NSGs, Load Balancers; enabled reproducible, version-controlled envs.",
+        "Operationalized MLflow in Databricks for credit-risk model lifecycle (versioning, tracking, deploy) with audit readiness.",
+        "Deployed API Management Gateway with throttling/monitoring to improve SLA adherence and reduce API latency by ~30%.",
+      ],
+      stack: [
+        "Azure DevOps",
+        "AKS",
+        "Terraform",
+        "Bicep",
+        "Databricks",
+        "MLflow",
+        "APIM",
+      ],
+    },
+    {
+      company: "Wipro",
+      role: "DevOps Engineer",
+      period: "Jan 2019 – Aug 2023",
+      location: "Hyderabad, India",
+      bullets: [
+        "Built CI/CD with GitLab CI/CD + Maven; automated infra provisioning with Terraform & CloudFormation (–60% manual setup).",
+        "Hardened production via IAM, TLS, and configuration mgmt (Puppet/Ansible); improved compliance and reduced drift by ~30–40%.",
+        "Designed self-hosted Kubernetes cluster via Terraform + Ansible; standardized container deployments with Docker + K8s.",
+        "Created Grafana dashboards to visualize model predictions, A/B test performance, and system latency across user segments.",
+      ],
+      stack: [
+        "GitLab CI/CD",
+        "Terraform",
+        "CloudFormation",
+        "Ansible",
+        "Puppet",
+        "Docker",
+        "Kubernetes",
+        "Grafana",
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: "Online Examination System",
+      description:
+        "Django + PostgreSQL platform with role-based admin tools, performance analytics, and integrity via algorithmic question variation.",
+      tech: ["Django", "PostgreSQL", "Bootstrap", "AWS EC2", "TLS"],
+      link: "#",
+    },
+    {
+      name: "Real-Time Chat (Auto-Scaling)",
+      description:
+        "Node.js + WebSockets app; containerized with Docker and deployed to Kubernetes with HPA and Helm + NGINX Ingress.",
+      tech: ["React", "Node.js", "WebSockets", "Docker", "Kubernetes", "Helm", "NGINX"],
+      link: "#",
+    },
+  ],
+  skills: {
+    Languages: ["Python", "Java", "Bash/Shell", "PowerShell"],
+    "Cloud Platforms": [
+      "AWS (EC2, EKS, ECS, VPC, IAM, Lambda, CloudFormation)",
+      "Azure (VMs, VNet, Load Balancer, Key Vault, AKS, DevOps Pipelines)",
+    ],
+    "CI/CD": ["Jenkins", "GitLab CI/CD", "Maven", "Terraform", "Ansible"],
+    Containerization: ["Kubernetes", "Docker", "EKS", "ECS"],
+    Frontend: ["React", "Angular", "Bootstrap"],
+    "ML & Analytics": ["MLflow", "NLP pipelines", "Predictive Analytics"],
+    Observability: ["Prometheus", "Grafana", "Datadog", "CloudWatch", "Splunk", "Nagios"],
+    Networking: [
+      "DNS",
+      "DHCP",
+      "Cisco Routers/Switches",
+      "NIS/NFS",
+      "WAN/LAN",
+      "SMTP",
+      "FTP/TFTP",
+      "TCP/IP",
+    ],
+  },
+  education: {
+    school: "University of Illinois Springfield",
+    degree: "M.S. in Management Information Systems",
+    period: "2023 – 2024",
+    location: "Springfield, IL, USA",
+  },
+  certifications: [
+    {
+      name: "AWS Certified Solutions Architect – Associate",
+      details: "Valid until: 10 February 2028",
+    },
+  ],
+};
+
+const Section = ({ id, title, children }) => (
+  <section id={id} className="scroll-mt-24 py-12">
+    <motion.h2
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="text-2xl md:text-3xl font-semibold tracking-tight"
+    >
+      {title}
+    </motion.h2>
+    <div className="mt-6">{children}</div>
+  </section>
+);
+
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center rounded-full border px-3 py-1 text-xs md:text-sm">
+    {children}
+  </span>
+);
+
+const Card = ({ children, className = "" }) => (
+  <div className={`rounded-2xl border shadow-sm p-5 bg-white/70 backdrop-blur ${className}`}>{children}</div>
+);
+
+const Anchor = ({ href = "#", children }) => (
+  <a href={href} target={href.startsWith("#") ? "_self" : "_blank"} rel="noreferrer" className="inline-flex items-center gap-2 underline decoration-dotted underline-offset-4">
+    {children} <ExternalLink className="size-4" />
+  </a>
+);
+
+export default function Portfolio() {
+  const [skillQuery, setSkillQuery] = useState("");
+
+  const filteredSkills = useMemo(() => {
+    if (!skillQuery.trim()) return DATA.skills;
+    const q = skillQuery.toLowerCase();
+    const out = {};
+    Object.entries(DATA.skills).forEach(([group, items]) => {
+      const hits = items.filter((s) => s.toLowerCase().includes(q));
+      if (hits.length) out[group] = hits;
+    });
+    return out;
+  }, [skillQuery]);
+
+  return (
+    <div className="min-h-screen text-neutral-900 bg-gradient-to-br from-sky-50 via-white to-indigo-50">
+      {/* NAV */}
+      <header className="sticky top-0 z-50 border-b bg-white/70 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex items-center justify-between h-16">
+            <a href="#home" className="font-bold tracking-tight">{DATA.name}</a>
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              <a href="#about" className="hover:opacity-70">About</a>
+              <a href="#experience" className="hover:opacity-70">Experience</a>
+              <a href="#projects" className="hover:opacity-70">Projects</a>
+              <a href="#skills" className="hover:opacity-70">Skills</a>
+              <a href="#education" className="hover:opacity-70">Education</a>
+              <a href="#contact" className="hover:opacity-70">Contact</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 opacity-40 pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]">
+          <div className="absolute -top-24 -left-16 h-72 w-72 rounded-full bg-sky-200 blur-3xl" />
+          <div className="absolute top-40 right-10 h-72 w-72 rounded-full bg-indigo-200 blur-3xl" />
+        </div>
+        <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+              {DATA.name}
+            </h1>
+            <p className="mt-3 text-lg md:text-xl text-neutral-700">{DATA.title}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={DATA.contact.resumeUrl}
+                className="rounded-2xl border px-4 py-2 shadow hover:shadow-md transition"
+              >
+                <span className="inline-flex items-center gap-2"><FileDown className="size-4" /> Download Resume</span>
+              </a>
+              <a
+                href={`mailto:${DATA.contact.email}`}
+                className="rounded-2xl border px-4 py-2 shadow hover:shadow-md transition"
+              >
+                <span className="inline-flex items-center gap-2"><Mail className="size-4" /> Email</span>
+              </a>
+              <a
+                href={DATA.contact.linkedin}
+                className="rounded-2xl border px-4 py-2 shadow hover:shadow-md transition"
+              >
+                <span className="inline-flex items-center gap-2"><Linkedin className="size-4" /> LinkedIn</span>
+              </a>
+              <a
+                href={DATA.contact.github}
+                className="rounded-2xl border px-4 py-2 shadow hover:shadow-md transition"
+              >
+                <span className="inline-flex items-center gap-2"><Github className="size-4" /> GitHub</span>
+              </a>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-6 text-sm text-neutral-700">
+              <span className="inline-flex items-center gap-2"><Phone className="size-4" /> {DATA.contact.phone}</span>
+              <span className="inline-flex items-center gap-2"><MapPin className="size-4" /> {DATA.contact.location}</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <main className="mx-auto max-w-6xl px-4">
+        <Section id="about" title="About">
+          <Card>
+            <p className="leading-relaxed text-neutral-800">{DATA.summary}</p>
+          </Card>
+        </Section>
+
+        {/* EXPERIENCE */}
+        <Section id="experience" title="Experience">
+          <div className="grid md:grid-cols-2 gap-6">
+            {DATA.experience.map((job) => (
+              <Card key={job.company}>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-lg font-semibold">{job.role}</h3>
+                    <p className="text-neutral-700">{job.company}</p>
+                  </div>
+                  <div className="text-right text-sm text-neutral-600">
+                    <div>{job.period}</div>
+                    <div>{job.location}</div>
+                  </div>
+                </div>
+                <ul className="mt-4 space-y-2 list-disc pl-5">
+                  {job.bullets.map((b, i) => (
+                    <li key={i} className="leading-relaxed">{b}</li>
+                  ))}
+                </ul>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {job.stack.map((t) => (
+                    <Badge key={t}>{t}</Badge>
+                  ))}
+                </div>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        {/* PROJECTS */}
+        <Section id="projects" title="Projects">
+          <div className="grid md:grid-cols-2 gap-6">
+            {DATA.projects.map((p) => (
+              <Card key={p.name}>
+                <h3 className="text-lg font-semibold">{p.name}</h3>
+                <p className="mt-2 text-neutral-800">{p.description}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <Badge key={t}>{t}</Badge>
+                  ))}
+                </div>
+                {p.link && p.link !== "#" && (
+                  <div className="mt-4">
+                    <Anchor href={p.link}>View Project</Anchor>
+                  </div>
+                )}
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        {/* SKILLS */}
+        <Section id="skills" title="Skills">
+          <Card>
+            <div className="flex flex-col md:flex-row md:items-center gap-3">
+              <input
+                value={skillQuery}
+                onChange={(e) => setSkillQuery(e.target.value)}
+                placeholder="Filter skills (e.g., Terraform, Kubernetes, Databricks)"
+                className="w-full md:w-96 rounded-xl border px-4 py-2 outline-none focus:ring-2 ring-indigo-300"
+              />
+              {skillQuery && (
+                <button onClick={() => setSkillQuery("")} className="text-sm underline">
+                  Clear
+                </button>
+              )}
+            </div>
+            <div className="mt-6 grid md:grid-cols-2 gap-6">
+              {Object.entries(filteredSkills).map(([group, items]) => (
+                <div key={group}>
+                  <h4 className="font-medium mb-2">{group}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {items.map((s) => (
+                      <Badge key={s}>{s}</Badge>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </Section>
+
+        {/* EDUCATION & CERTS */}
+        <Section id="education" title="Education & Certifications">
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card>
+              <h3 className="text-lg font-semibold">{DATA.education.school}</h3>
+              <p className="text-neutral-700">{DATA.education.degree}</p>
+              <div className="mt-2 text-sm text-neutral-600">{DATA.education.period} · {DATA.education.location}</div>
+            </Card>
+            <Card>
+              <h3 className="text-lg font-semibold">Certifications</h3>
+              <ul className="mt-2 list-disc pl-5 space-y-1">
+                {DATA.certifications.map((c) => (
+                  <li key={c.name}>
+                    <span className="font-medium">{c.name}</span> — <span className="text-neutral-700">{c.details}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </div>
+        </Section>
+
+        {/* CONTACT */}
+        <Section id="contact" title="Contact">
+          <Card>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3"><Mail className="size-5" /><a className="underline" href={`mailto:${DATA.contact.email}`}>{DATA.contact.email}</a></div>
+                <div className="flex items-center gap-3"><Phone className="size-5" /><span>{DATA.contact.phone}</span></div>
+                <div className="flex items-center gap-3"><Linkedin className="size-5" /><Anchor href={DATA.contact.linkedin}>LinkedIn</Anchor></div>
+                <div className="flex items-center gap-3"><Github className="size-5" /><Anchor href={DATA.contact.github}>GitHub</Anchor></div>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  alert("Thanks! Replace this with your form handler (Formspree, Netlify Forms, etc.)");
+                }}
+                className="space-y-3"
+              >
+                <input required placeholder="Your name" className="w-full rounded-xl border px-4 py-2" />
+                <input required type="email" placeholder="Your email" className="w-full rounded-xl border px-4 py-2" />
+                <textarea required placeholder="Your message" className="w-full rounded-xl border px-4 py-2 h-28" />
+                <button className="rounded-xl border px-4 py-2 shadow hover:shadow-md transition">Send</button>
+              </form>
+            </div>
+          </Card>
+        </Section>
+
+        <footer className="py-12 text-sm text-neutral-600 text-center">
+          © {new Date().getFullYear()} {DATA.name}. All rights reserved.
+        </footer>
+      </main>
+    </div>
+  );
+}
